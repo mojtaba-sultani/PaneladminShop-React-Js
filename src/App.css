@@ -4,8 +4,21 @@
   margin: 0;
   direction: rtl;
 }
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  background-color: var(--bgBody);
+}
+
 body {
   font-family: "Vazir";
+  background-color: var(--bgBody);
+  color: var(--colorText);
+  overflow-x: hidden;
 }
 
 input::-webkit-outer-spin-button,

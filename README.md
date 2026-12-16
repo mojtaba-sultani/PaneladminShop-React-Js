@@ -1,16 +1,177 @@
-# React + Vite
+# 🛍️ پنل مدیریت فروشگاه | 🌐 [دموی آنلاین](https://paneladmin-shop.vercel.app)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+<div dir="rtl" align="right">
 
-Currently, two official plugins are available:
+**آدرس آنلاین پروژه:** [https://paneladmin-shop.vercel.app](https://paneladmin-shop.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+پروژه را همین حالا می‌توانید از طریق آدرس بالا باز کنید؛ همه‌ی بخش‌ها به API واقعی متصل‌اند و تغییرات در `Vercel Blob` ذخیره می‌شوند.
 
-## React Compiler
+<p align="center">
+  <img src="docs/demo.gif" alt="اسکرین‌رکورد کوتاه پنل مدیریت فروشگاه" width="100%" />
+</p>
+<p align="center">
+  <sub>⏺ اسکرین‌رکورد کوتاه پروژه: داشبورد، محصولات، سفارش‌ها، کدهای تخفیف، تم تاریک و نمای موبایل</sub>
+</p>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📖 این پروژه چیست؟
 
-## Expanding the ESLint configuration
+**پنل مدیریت فروشگاه** یک وب‌اپلیکیشن **تک‌صفحه‌ای (SPA)**، **راست‌به‌چپ (RTL)** و **ریسپانسیو** برای مدیریت یک فروشگاه اینترنتی است؛ یک داشبورد مدرن که مدیر فروشگاه در آن می‌تواند محصولات، سفارش‌ها و کدهای تخفیف را ببیند، اضافه، ویرایش یا حذف کند و آمار فروش را روی نمودار دنبال کند.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+رابط کاربری با `React` و `Tailwind CSS` ساخته شده، داده‌ها از یک API سبک `json-server` خوانده می‌شوند و نسخه‌ی آنلاین روی `Vercel` با یک تابع سرورلس و ذخیره‌ساز `Vercel Blob` اجرا می‌شود؛ یعنی تغییرات در نسخه‌ی آنلاین واقعاً ذخیره می‌مانند. این پروژه به‌عنوان یک **نمونه‌کار (پورتفولیو)** برای نمایش مهارت‌های فرانت‌اند (طراحی ریسپانسیو، RTL، مدیریت وضعیت، مسیریابی و کار با API) و همچنین آشنایی با استقرار و بک‌اند سرورلس طراحی شده است.
+
+## ✨ قابلیت‌ها و ویژگی‌های پروژه
+
+- **داشبورد مدیریتی:** کارت‌های خلاصه (فروش کل، تعداد محصولات، سفارش‌های تحویل‌شده و سفارش‌های در حال بررسی)، نمودار خطی فروش و هزینه، نمودار ستونی سفارش‌های ماهانه و جدول‌های جدیدترین سفارش‌ها و محصولات.
+- **مدیریت کامل محصولات:** لیست محصولات با جستجوی زنده روی نام، کد و وضعیت؛ افزودن محصول همراه با آپلود و پیش‌نمایش تصویر؛ ویرایش، حذف، تغییر وضعیت و صفحه‌ی جزئیات محصول.
+- **مدیریت سفارش‌ها:** لیست سفارش‌ها با جستجو، تغییر وضعیت، حذف و صفحه‌ی مشاهده‌ی جزئیات هر سفارش.
+- **مدیریت کدهای تخفیف:** لیست کدها با جستجو، افزودن و ویرایش به همراه انتخابگر تاریخ (`react-multi-date-picker`)، حذف و تغییر وضعیت.
+- **تم روشن و تاریک:** جابه‌جایی سریع تم از هدر و ذخیره‌ی انتخاب کاربر در `localStorage`.
+- **طراحی کاملاً ریسپانسیو:** سایدبار ثابت در دسکتاپ، منوی کشویی با پس‌زمینه‌ی تیره در موبایل، هدر چسبان (Sticky) و چیدمان بدون اسکرول افقی.
+- **رابط کاربری فارسی و راست‌به‌چپ:** فونت وزیر، جهت `RTL` و برچسب‌های فارسی.
+- **تجربه‌ی کاربری بهتر:** حالت بارگذاری (`Loading`)، نمایش خطا، وضعیت خالی (`EmptyState`)، نوتیفیکیشن (`Toast`)، اعتبارسنجی تصویر (`ModalValidation`) و صفحه‌ی `404`.
+- **بک‌اند آنلاین واقعی:** عملیات کامل CRUD (ساخت، خواندن، ویرایش و حذف) روی تابع سرورلس `Vercel` با ماندگاری داده در `Vercel Blob`.
+
+## 🖼️ نگاهی به محیط پروژه
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-light.png" alt="داشبورد در تم روشن" width="49%" />
+  <img src="docs/screenshots/dashboard-dark.png" alt="داشبورد در تم تاریک" width="49%" />
+</p>
+<p align="center">
+  <img src="docs/screenshots/products.png" alt="لیست محصولات" width="62%" />
+  <img src="docs/screenshots/mobile-menu.png" alt="منوی کشویی در موبایل" width="24%" />
+</p>
+
+## 🧰 کتابخانه‌ها و فریم‌ورک‌های استفاده‌شده
+
+- **فریم‌ورک اصلی:** `React 19` و `Vite 7` (به همراه `@vitejs/plugin-react`)
+- **مسیریابی:** `React Router 7` (پکیج‌های `react-router` و `react-router-dom`)
+- **استایل و رابط کاربری:** `Tailwind CSS`، `Material UI` (`@mui/material`) با `Emotion`، `react-icons`، `react-multi-date-picker` و فونت وزیر (`Vazir`)
+- **نمودارها:** `Recharts`
+- **بک‌اند لوکال:** `JSON Server`
+- **بک‌اند آنلاین:** `Vercel Functions` (روی Node.js) و `Vercel Blob` با پکیج `@vercel/blob`
+- **ابزارهای توسعه:** `ESLint`، `PostCSS` و `Autoprefixer`
+
+## 💪 نقاط قوت پروژه
+
+- **معماری تمیز، ماژولار و قابل توسعه:** تفکیک کامپوننت‌های عمومی (`Header`، `Sidebar`، `Table`، `Card`، `Toast` و ...) از صفحات، و قرار دادن منطق مشترک در پوشه‌ی `Contexts`.
+- **یک الگوی واحد برای همه‌ی درخواست‌های API:** همه‌ی `fetch`ها از الگوی یکسانِ «خواندن آدرس از متغیر محیطی + بررسی `response.ok` + تولید خطای خوانا» پیروی می‌کنند؛ توسعه‌ی بعدی بدون کد تکراری راحت است.
+- **بک‌اند بدون نیاز به مدیریت سرور:** به‌جای سرور جداگانه، یک تابع سرورلس روی `Vercel` همان قرارداد `json-server` را پیاده‌سازی می‌کند و داده‌ها را در `Vercel Blob` نگه می‌دارد؛ استقرار با یک دستور و هزینه‌ی نگهداری نزدیک به صفر.
+- **تجربه‌ی کاربری روان و حرفه‌ای:** تم تاریک و روشن، ترنزیشن‌های نرم، حالت‌های بارگذاری و خالی، و پیام‌های موفقیت و خطا.
+- **ریسپانسیو واقعی و RTL بی‌نقص:** سایدبار در موبایل کشویی و در دسکتاپ ثابت است، با تغییر اندازه‌ی پنجره خودش هماهنگ می‌شود و در هیچ عرضی اسکرول افقی یا فضای خالی اضافه دیده نمی‌شود.
+- **دسترسی‌پذیری و جزئیات:** استفاده از `aria-label` برای دکمه‌ی منو، ساختار معنایی `HTML` و فونت فارسی خوانا.
+- **امنیت تنظیمات:** آدرس API از فایل‌های محیطی خوانده می‌شود و توکن‌های نسخه‌ی آنلاین خارج از مخزن نگهداری می‌شوند.
+
+## 🚀 اجرای پروژه روی سیستم شما (گام‌به‌گام)
+
+### پیش‌نیازها
+
+- `Node.js` نسخه‌ی `20.19` یا بالاتر (پیشنهاد: نسخه‌ی `22 LTS`)
+- `npm` (همراه با `Node.js` نصب می‌شود)
+- `Git` (برای دریافت کدها)
+
+### مراحل اجرا
+
+1. **دریافت کدهای پروژه:** مخزن را روی سیستم خود کلون کنید و وارد پوشه‌ی پروژه شوید:
+
+   ```bash
+   git clone https://github.com/mojtaba-sultani/PaneladminShop-React-Js.git
+   cd PaneladminShop-React-Js
+   ```
+
+2. **نصب وابستگی‌ها:**
+
+   ```bash
+   npm install
+   ```
+
+3. **اجرای بک‌اند لوکال (ترمینال اول):** در پنجره‌ی اول ترمینال دستور زیر را اجرا کنید تا `json-server` روی پورت `3000` و با داده‌های فایل `db.json` بالا بیاید:
+
+   ```bash
+   npm run api
+   ```
+
+   این ترمینال را باز بگذارید؛ API لوکال در آدرس `http://localhost:3000` در دسترس است.
+
+4. **اجرای فرانت‌اند (ترمینال دوم):** یک ترمینال جدید در همان پوشه باز کنید و دستور زیر را اجرا کنید:
+
+   ```bash
+   npm run dev
+   ```
+
+   برنامه‌ی `Vite` روی آدرس `http://localhost:7000` اجرا می‌شود (به‌خاطر تنظیم `server.open` ممکن است مرورگر خودش باز شود).
+
+5. **مشاهده‌ی پروژه:** در مرورگر آدرس زیر را باز کنید:
+
+   ```text
+   http://localhost:7000
+   ```
+
+### نکته‌های مهم
+
+- آدرس API در فایل `.env.development` برابر `http://localhost:3000` تنظیم شده است؛ اگر پورت `3000` اشغال بود، پورت جدید را هم در دستور `npm run api` و هم در `.env.development` یکسان تغییر دهید.
+- برای ساخت نسخه‌ی `production` و مشاهده‌ی آن:
+
+  ```bash
+  npm run build
+  npm run preview
+  ```
+
+- برای بررسی کیفیت کدها می‌توانید `npm run lint` را اجرا کنید.
+- نسخه‌ی لوکال هیچ وابستگی به `Vercel` ندارد؛ کدهای مربوط به نسخه‌ی آنلاین در پوشه‌ی `api/`، پوشه‌ی `lib/` و فایل `vercel.json` قرار گرفته‌اند.
+
+## 🧠 مباحث پیشرفته‌ی استفاده‌شده در پروژه
+
+- **مدیریت وضعیت سراسری با Context API:** در `ThemeContext` با `createContext` و `useContext`، تم و وضعیت باز بودن منوی کناری بین هدر، سایدبار و صفحات به اشتراک گذاشته می‌شود.
+- **مسیریابی SPA با `React Router 7`:** تعریف مسیرها با `useRoutes`، مسیرهای پویا با `useParams` (جزئیات محصول، ویرایش محصول، جزئیات سفارش و ویرایش تخفیف) و جابه‌جایی برنامه‌ای با `useNavigate`.
+- **واکنش به اندازه‌ی صفحه با `matchMedia`:** تغییر خودکار وضعیت سایدبار بین موبایل و دسکتاپ با شنونده‌ی `change` و آزادسازی آن در `cleanup` مربوط به `useEffect`.
+- **تم‌دهی با CSS Variables:** تعریف متغیرهای `--bgBody`، `--colorText`، `--bgBox` و `--colorBorder` برای دو تم روشن و تاریک و تغییر کلاس `dark` یا `light` روی تگ `html`.
+- **بهینه‌سازی محاسبات با `useMemo`:** فیلتر و جستجوی لیست محصولات، سفارش‌ها و کدهای تخفیف فقط هنگام تغییر داده یا عبارت جستجو دوباره محاسبه می‌شود.
+- **آپلود و پیش‌نمایش تصویر با `FileReader`:** فایل انتخاب‌شده‌ی کاربر به `Data URL` (Base64) تبدیل و در ساختار محصول ذخیره می‌شود.
+- **کار با API و مدیریت خطا:** الگوی `async/await` به همراه `fetch`، بررسی `response.ok` و مدیریت حالت‌های `loading` و `error` در همه‌ی صفحات.
+- **توابع سرورلس (Serverless Functions):** پیاده‌سازی API با `Request` و `Response` وب، استخراج مسیر و پارامترها و پیاده‌سازی عملیات CRUD در `api/index.js` و `lib/json-api.mjs`.
+- **ذخیره‌سازی ابری خصوصی با `Vercel Blob`:** خواندن و نوشتن کل دیتابیس روی یک Blob خصوصی؛ اولین اجرا از `db.json` مقداردهی می‌شود و تغییرات بعدی باقی می‌مانند.
+- **پیکربندی استقرار با `vercel.json`:** استفاده از `rewrites` برای هدایت مسیرهای `/api/...` به تابع سرورلس و هدایت بقیه‌ی مسیرها به `index.html` (برای کار کردن مسیرهای `SPA` هنگام رفرش).
+- **متغیرهای محیطی `Vite`:** تفکیک آدرس API در `.env.development` (لوکال) و `.env.production` (آنلاین با مقدار `/api`).
+- **یکپارچه‌سازی `Material UI` با `Tailwind CSS`:** استفاده از `Select` متریال برای انتخاب وضعیت محصول در کنار کلاس‌های تیلویند و استایل سفارشی.
+- **نمودارهای واکنش‌گرا با `Recharts`:** استفاده از `ResponsiveContainer`، `LineChart` و `BarChart` برای نمایش داده‌های فروش و سفارش‌ها.
+- **کامپوننت‌های قابل استفاده‌ی مجدد:** کامپوننت‌هایی مثل `AppTable` (رندر ستون‌ها بر اساس نوع داده)، `AppButton`، `RouteButton`، `Card`، `InputComponent` و `TextAreaComponent`.
+
+## 🗂️ ساختار کلی پروژه
+
+```text
+panelAdmin/
+├─ src/
+│  ├─ Components/       کامپوننت‌های مشترک (Header، Sidebar، Table، Card، Toast، ...)
+│  ├─ Contexts/         ThemeContext (تم + وضعیت سایدبار)
+│  ├─ Pages/            داشبورد، محصولات، سفارش‌ها، تخفیف‌ها و صفحه‌ی 404
+│  ├─ config/           خواندن متغیرهای محیطی
+│  ├─ routes.jsx        تعریف مسیرهای SPA
+│  ├─ App.jsx           چیدمان اصلی (هدر، سایدبار، محتوا)
+│  └─ main.jsx          نقطه‌ی ورود برنامه
+├─ api/index.js         تابع سرورلس API روی Vercel
+├─ lib/json-api.mjs     منطق CRUD سازگار با json-server
+├─ db.json              داده‌ی اولیه و دیتابیس نسخه‌ی لوکال
+├─ vercel.json          تنظیمات بیلد و rewriteهای Vercel
+└─ docs/                دمو، اسکرین‌رکورد و تصاویر پروژه
+```
+
+## 🌐 بک‌اند آنلاین و نحوه‌ی استقرار
+
+- **نسخه‌ی لوکال:** `json-server` داده‌ها را از فایل `db.json` می‌خواند و تغییرات را در همان فایل ذخیره می‌کند.
+- **نسخه‌ی آنلاین:** درخواست‌های `/api/...` توسط `vercel.json` به تابع سرورلس `api/index.js` می‌رسند. این تابع از منطق مشترک `lib/json-api.mjs` استفاده می‌کند و داده‌ی اصلی را از `db.json` می‌خواند و در `Vercel Blob` (استور خصوصی `paneladmin-db`) ذخیره می‌کند. اولین درخواست، دیتابیس را با داده‌های `db.json` پر می‌کند و درخواست‌های بعدی تغییرات ذخیره‌شده را برمی‌گردانند.
+- **استقرار مجدد روی Vercel:** کافی است پروژه به حساب `Vercel` وصل باشد و دستور زیر اجرا شود:
+
+  ```bash
+  npx vercel --prod
+  ```
+
+  برای کار کردن تابع آنلاین، متغیر محیطی `BLOB_READ_WRITE_TOKEN` باید در تنظیمات پروژه‌ی `Vercel` ثبت شده باشد (هنگام ساخت و اتصال استور `Vercel Blob` به‌صورت خودکار اضافه می‌شود).
+
+---
+
+<p align="center">
+  🎨 طراحی این سایت بر عهده <b>Javid Sultani</b> است — <a href="https://paneladmin-shop.vercel.app">مشاهده‌ی دموی آنلاین</a>
+</p>
+
+</div>

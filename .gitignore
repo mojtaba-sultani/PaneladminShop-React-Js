@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local Vercel folder
+.vercel
+
+# Local/secret env files (shared .env.development and .env.production are tracked)
+.env
+.env.*.local

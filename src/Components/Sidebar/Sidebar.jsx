@@ -8,10 +8,10 @@ import { GrAnalytics } from 'react-icons/gr'
 import { CiViewList } from 'react-icons/ci'
 import { IoPencilOutline } from 'react-icons/io5'
 import { GiPresent } from 'react-icons/gi'
-import './Sidebar.css'
+import './SideBar.css'
 import { ThemeContext } from '../../Contexts/ThemeContext'
 export default function Sidebar() {
-  const { isShowSidebar } = useContext(ThemeContext)
+  const { isSidebarOpen, sidebarHandler } = useContext(ThemeContext)
   const [isShowDropDown, setIsShowDropDown] = useState(null)
   const showDropDown = (itemID) => {
     if (itemID == null) {
@@ -26,8 +26,23 @@ export default function Sidebar() {
     }
   }
   return (
-    <div className={`${isShowSidebar ? "hidden" : "flex"}  hidden md:flex flex-col w-full max-w-[230px]  bg-[#222d32] text-white`}>
-      <div className='flex flex-col h-full overflow-y-auto hide-scrollbar '>
+    <>
+      {/* لایه تاریک پشت منو در موبایل؛ با کلیک روی آن منو بسته می‌شود */}
+      {isSidebarOpen && (
+        <div
+          className='fixed inset-0 top-24 bg-black/50 z-20 md:hidden'
+          onClick={sidebarHandler}
+          aria-hidden='true'
+        ></div>
+      )}
+      <div className={`${isSidebarOpen ? "flex" : "hidden"} fixed md:sticky top-24 md:top-16 right-0 z-30 flex-col w-full max-w-[230px] shrink-0 h-[calc(100vh-6rem)] md:h-[calc(100vh-4rem)] bg-[#222d32] text-white`}>
+        <div
+          className='flex flex-col h-full overflow-y-auto hide-scrollbar '
+          onClick={(e) => {
+            // در موبایل بعد از کلیک روی هر لینک، منو بسته شود
+            if (window.innerWidth < 768 && e.target.closest('a')) sidebarHandler();
+          }}
+        >
         <div className='flex gap-2 p-3'>
           <img src="/images/Profile.jpg" alt="" className='w-11 h-11 rounded-full object-cover' />
           <div className='flex flex-col gap-1'>
@@ -173,5 +188,6 @@ export default function Sidebar() {
         </ul>
       </div>
     </div>
+    </>
   )
 }

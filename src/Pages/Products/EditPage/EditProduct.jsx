@@ -11,6 +11,7 @@ import ModalValidation from '../../../Components/ModalValidation/ModalValidation
 import Loading from '../../../Components/Loading/Loading.jsx';
 import Toast from '../../../Components/Toast/Toast.jsx';
 export default function EditProduct() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const [loading, setLoading] = useState(true);
     const [openModalImage, setOpenModalImage] = useState(false);
     const [showToast, setShowToast] = useState(false);
@@ -28,9 +29,9 @@ export default function EditProduct() {
     useEffect(() => {
         const postFetch = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/allProducts/${id}`)
+                const response = await fetch(`${apiurl}/allProducts/${id}`)
                 if (!response.ok) {
-                    throw new Error(`خطا در ارسال اطلاعات ${response.status} ${response.statusText}`);
+                    throw new Error(`خطا در دریافت اطلاعات محصول ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json();
                 setFormData(data);
@@ -70,13 +71,13 @@ export default function EditProduct() {
             return;
         }
         try {
-            const response = await fetch(`http://localhost:3000/allProducts/${id}`, {
+            const response = await fetch(`${apiurl}/allProducts/${id}`, {
                 method: 'PUT',
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData)
             });
             if (!response.ok) {
-                throw new Error(`خطا در  آپدیدت محصول ${response.status} ${response.statusText}`);
+                throw new Error(`خطا در آپدیدت محصول ${response.status} ${response.statusText}`);
             }
             const data = await response.json();
             setBtnSubmited(false);
@@ -112,7 +113,7 @@ export default function EditProduct() {
                                 {btnSubmited && formData.codeProduct.length === 0 &&
                                     <span className='text-sm text-red-500'>کد محصول خود را وارد کنید</span>
                                 }
-                                <InputComponent titleLabel={"قیمت"} typeInput={"number"} inputVal={formData.priceProduct} placeholder={'لطفا قیمت محصول خود را وارد کنید'} onChangeInput={(e) => setFormData({ ...formData, descriptionProduct: e.target.value })} />
+                                <InputComponent titleLabel={"قیمت"} typeInput={"number"} inputVal={formData.priceProduct} placeholder={'لطفا قیمت محصول خود را وارد کنید'} onChangeInput={(e) => setFormData({ ...formData, priceProduct: e.target.value })} />
                                 {btnSubmited && formData.priceProduct.length === 0 &&
                                     <span className='text-sm text-red-500'>قیمت محصول خود را وارد کنید</span>
                                 }

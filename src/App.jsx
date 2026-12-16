@@ -9,11 +9,13 @@ export default function App() {
   let Router = useRoutes(routes)
   return (
     <ThemeProvider>
-      <Header />
-      <div className='flex relative min-h-screen'>
-        <Sidebar />
-        <div className='w-full bg-bgBody'>
-          {Router}
+      <div className='flex flex-col min-h-screen bg-bgBody text-colorText'>
+        <Header />
+        <div className='flex flex-1 relative'>
+          <Sidebar />
+          <main className='flex-1 min-w-0 bg-bgBody'>
+            {Router}
+          </main>
         </div>
       </div>
     </ThemeProvider>

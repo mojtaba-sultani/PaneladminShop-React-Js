@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "api": "json-server db.json --port 3000",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -14,6 +15,7 @@
     "@emotion/styled": "^11.14.1",
     "@mui/material": "^9.0.0",
     "@tailwindcss/vite": "^4.1.18",
+    "@vercel/blob": "^2.9.0",
     "json-server": "^1.0.0-beta.15",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

@@ -7,6 +7,7 @@ import Loading from '../../../Components/Loading/Loading';
 import { FormControl, InputLabel, Select, MenuItem } from '@mui/material';
 
 export default function AllProductPage() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const selectStyles = {
         bgcolor: '#6366f1',
         color: '#FFFF',
@@ -41,9 +42,9 @@ export default function AllProductPage() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch('http://localhost:3000/allProducts')
+                const response = await fetch(`${apiurl}/allProducts`)
                 if (!response.ok) {
-                    throw new Error(`Network response was not ok${response.status} ${response.statusText}`);
+                    throw new Error(`خطا در دریافت محصولات: ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json()
                 setProducts(data)
@@ -71,14 +72,14 @@ export default function AllProductPage() {
     const removeHandler = async (ProductID) => {
         setLoading(true);
         try {
-            const response = await fetch(`http://localhost:3000/allProducts/${ProductID}`, {
+            const response = await fetch(`${apiurl}/allProducts/${ProductID}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
                 }
             })
             if (!response.ok) {
-                throw new Error(`خطا در حذف: ${response.status}`);
+                throw new Error(`خطا در حذف محصول: ${response.status} ${response.statusText}`);
             }
             setProducts(prev => {
                 return prev.filter(item => item.id !== ProductID)
@@ -96,7 +97,7 @@ export default function AllProductPage() {
         let newValue = event.target.value;
         let findProduct = products.find(product => product.id == ProductID)
         try {
-            const response = await fetch(`http://localhost:3000/allProducts/${ProductID}`, {
+            const response = await fetch(`${apiurl}/allProducts/${ProductID}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
@@ -107,7 +108,7 @@ export default function AllProductPage() {
                 })
             })
             if (!response.ok) {
-                throw new Error(`خطا در update محصول ${response.status} ${response.statusText}`);
+                throw new Error(`خطا در بروزرسانی محصول ${response.status} ${response.statusText}`);
 
             }
         } catch (error) {
@@ -125,7 +126,7 @@ export default function AllProductPage() {
         <div className='w-full relative h-full p-3'>
             <div className='flex mb-5 justify-between items-center flex-col md:flex-row'>
                 <h1 className='text-xl font-bold mb-3 md:mb-0 text-colorText'>لیست محصولات</h1>
-                <div className='flex gap-3 items-center'>
+                <div className='flex flex-wrap gap-3 items-center'>
                     <input type="text" placeholder='جستجو ...' className='text-colorText bg-bgBox border-2 focus:outline-2 outline-primary border-colorBorder p-2 my-2 rounded-md text-sm' value={inputVal} onChange={(e) => setInputVal(e.target.value)} />
                     <RouteButton to={'/product/new'} bgBtn={'bg-green-500'} hoverBgBtn={'bg-green-600'} textBtn={'افزودن محصول جدید'} colorText={'text-white'} />
                 </div>

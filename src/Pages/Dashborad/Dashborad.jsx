@@ -1,18 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
-import Card from '../../Components/Card/Card.jsx'
-import Loading from '../../Components/Loading/Loading.jsx'
+import Card from '@components/Card/Card.jsx'
+import Loading from '@components/Loading/Loading.jsx'
 import { BsBoxSeam } from 'react-icons/bs';
 import { MdAccessTime } from "react-icons/md";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { FaMoneyBillWave } from "react-icons/fa";
 import { HiOutlineShoppingBag } from "react-icons/hi";
-import AppTable from '../../Components/Table/AppTable.jsx'
-import AppBarChart from '../../Components/AppBarChart/AppBarChart.jsx';
-import LatestStatus from '../../Components/LatestStatus/LatestStatus.jsx';
-import RouteButton from '../../Components/RouteButton/RouteButton.jsx';
+import AppTable from '@components/Table/AppTable.jsx'
+import AppBarChart from '@components/AppBarChart/AppBarChart.jsx';
+import LatestStatus from '@components/LatestStatus/LatestStatus.jsx';
+import RouteButton from '@components/RouteButton/RouteButton.jsx';
+
 export default function Dashborad() {
+  const apiurl=import.meta.env.VITE_API_URL;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [lengthProducts, setLengthProducts] = useState(0);
@@ -43,7 +45,7 @@ export default function Dashborad() {
   useEffect(() => {
     const fetchAllData = async () => {
       try {
-        const response = await fetch('http://localhost:3000/allProducts')
+        const response = await fetch(`${apiurl}/allProducts`)
         if (!response.ok) {
           throw new Error(`خطا در دریافت محصولات: ${response.status} ${response.statusText}`);
         }
@@ -54,7 +56,7 @@ export default function Dashborad() {
         const fiveFirstDataProduct = data.slice(0, 5)
         setProducts(fiveFirstDataProduct)
 
-        const response2 = await fetch('http://localhost:3000/salesData')
+        const response2 = await fetch(`${apiurl}/salesData`)
         if (!response2.ok) {
           throw new Error(`خطا در دریافت اطلاعات فروش و هزینه : ${response2.status} ${response2.statusText}`);
 
@@ -63,14 +65,14 @@ export default function Dashborad() {
         const total = data2.map(item => item.sales).reduce((result, currentVal) => { return result + currentVal }, 0)
         setTotalSales(total.toLocaleString())
         setSalesData(data2)
-        const response3 = await fetch('http://localhost:3000/monthly_orders')
+        const response3 = await fetch(`${apiurl}/monthly_orders`)
         if (!response3.ok) {
           throw new Error(`خطا در دریافت اطلاعات سفارشات ${response3.status} ${response3.statusText}`);
 
         }
         const data3 = await response3.json();
         setOrderDataChart(data3)
-        const response4 = await fetch('http://localhost:3000/orders')
+        const response4 = await fetch(`${apiurl}/orders`)
         if (!response4.ok) {
           throw new Error(`خطا در دریافت اطلاعات سفارشات ${response4.status} ${response4.statusText}`);
         }

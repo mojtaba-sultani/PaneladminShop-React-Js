@@ -8,6 +8,7 @@ import './DatePicker.css';
 import Loading from '../../../Components/Loading/Loading';
 import Toast from '../../../Components/Toast/Toast';
 export default function DiscountNew() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const [submited, setSubmited] = useState(false);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -58,12 +59,13 @@ export default function DiscountNew() {
         else {
             try {
                 setLoading(true)
-                const response = await fetch('http://localhost:3000/discounts', {
+                const response = await fetch(`${apiurl}/discounts`, {
                     method: 'POST',
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(formData)
                 })
                 if (!response.ok) {
-                    throw new Error(`خطا در ارسال اطلاعات ${response.status} ${response.statusText}`);
+                    throw new Error(`خطا در ثبت کد تخفیف ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json();
                 setShowToast(true)

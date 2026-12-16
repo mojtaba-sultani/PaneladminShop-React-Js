@@ -5,6 +5,7 @@ import RouteButton from '../../../Components/RouteButton/RouteButton';
 import AppButton from '../../../Components/AppButton/AppButton';
 
 export default function DetailsProduct() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const { detailsProduct } = useParams();
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -12,9 +13,9 @@ export default function DetailsProduct() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/allProducts/${detailsProduct}`)
+                const response = await fetch(`${apiurl}/allProducts/${detailsProduct}`)
                 if (!response.ok) {
-                    throw new Error(`خطا در دریافت اطلاعات ${response.status} ${response.statusText}`);
+                    throw new Error(`خطا در دریافت اطلاعات محصول ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json();
                 setProduct(data)
@@ -33,15 +34,15 @@ export default function DetailsProduct() {
         return <Loading />
     }
     return (
-        <div className='p-3 flex flex-col gap-4'>
-            <div className='border border-gray-300 p-3 rounded-md flex flex-col justify-center gap-4'>
+        <div className='p-3 flex flex-col gap-4 text-colorText'>
+            <div className='border border-colorText p-3 rounded-md flex flex-col justify-center gap-4'>
                 <h1>جزئیات محصول : <b>{product.nameProduct}</b></h1>
                 <div className='flex justify-between items-center'>
                     <RouteButton to={'/'} bgBtn={'bg-blue-500'} hoverBgBtn={'hover:bg-blue-600'} textBtn={'بازگشت'} colorText={'text-white'} />
                     <AppButton bgBtn={'bg-red-500'} hoverBgBtn={'hover:bg-red-600'} textBtn={'حذف'} typeBtn={'button'} onClickHandler={() => deleteProduct(detailsProduct)} colorText={'text-white'} />
                 </div>
             </div>
-            <div className=' border border-gray-300 p-3 rounded-md'>
+            <div className=' border border-colorText p-3 rounded-md'>
             <div className='flex items-center gap-3'>
             <div className=' flex flex-col gap-3'>
                 <img className='w-full h-full max-w-[150px] max-h-[150px] object-cover' src={product.image} alt=""/>
@@ -52,7 +53,7 @@ export default function DetailsProduct() {
 
                 <h4>تاریخ ثبت : --</h4>
                 <h4>کد محصول : <b>{product.codeProduct}</b></h4>
-                <h4>توضیحات : <b>{product.codeProduct}</b></h4>
+                <h4>توضیحات : <b>{product.descriptionProduct}</b></h4>
             </div>
             </div>
             </div>

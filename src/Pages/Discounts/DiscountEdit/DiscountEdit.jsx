@@ -11,6 +11,7 @@ import Toast from '../../../Components/Toast/Toast';
 import RouteButton from '../../../Components/RouteButton/RouteButton';
 
 export default function DiscountEdit() {
+  const apiurl=import.meta.env.VITE_API_URL;
     const { discountEdit } = useParams();
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -32,7 +33,7 @@ export default function DiscountEdit() {
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const response = await fetch(`http://localhost:3000/discounts/${discountEdit}`)
+                const response = await fetch(`${apiurl}/discounts/${discountEdit}`)
                 if (!response.ok) {
                     throw new Error(`خطا در دریافت اطلاعات ${response.status} ${response.statusText}`);
                 }
@@ -79,7 +80,7 @@ export default function DiscountEdit() {
         }
         else {
             try {
-                const response = await fetch(`http://localhost:3000/discounts/${discountEdit}`, {
+                const response = await fetch(`${apiurl}/discounts/${discountEdit}`, {
                     method: 'PUT',
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(formData)

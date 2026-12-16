@@ -5,6 +5,7 @@ import Loading from '../../../Components/Loading/Loading.jsx';
 import AppTable from '../../../Components/Table/AppTable.jsx'
 import { FormControl, Select, MenuItem } from '@mui/material';
 export default function OrderEdit() {
+  const apiurl = import.meta.env.VITE_API_URL;
   const { orderId } = useParams();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -41,9 +42,9 @@ export default function OrderEdit() {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
-        const response = await fetch(`http://localhost:3000/orders/${orderId}`)
+        const response = await fetch(`${apiurl}/orders/${orderId}`)
         if (!response.ok) {
-          throw new Error(`خطا در دریافت اطلاعات ${response.status} ${response.statusText}`);
+          throw new Error(`خطا در دریافت اطلاعات سفارش ${response.status} ${response.statusText}`);
         }
         const data = await response.json();
         let address = `${data.shipping_address.province} - ${data.shipping_address.city} - ${data.shipping_address.address_line}`
@@ -67,7 +68,7 @@ export default function OrderEdit() {
     setLoading(true)
     const newValue = event.target.value;
     try {
-      const response = await fetch(`http://localhost:3000/orders/${orderId}`, {
+      const response = await fetch(`${apiurl}/orders/${orderId}`, {
         method: "PUT",
         headers: {
           'Content-Type': 'application/json',
@@ -78,7 +79,7 @@ export default function OrderEdit() {
         })
       })
       if (!response.ok) {
-        throw new Error(`خطا در ارسال اطلاعات ${response.status} ${response.statusText}`);
+        throw new Error(`خطا در بروزرسانی سفارش ${response.status} ${response.statusText}`);
       }
       const data = await response.json()
       setOrderData(data)
@@ -90,9 +91,9 @@ export default function OrderEdit() {
   }
   return (
     <div className='p-3 flex flex-col gap-4 text-colorText'>
-      <div className='flex justify-between border border-colorBorder gap-4 items-center p-3 rounded-md bg-bgBox'>
+      <div className='flex flex-wrap justify-between border border-colorBorder gap-4 items-center p-3 rounded-md bg-bgBox'>
         <RouteButton to={'/orders'} bgBtn={'bg-blue-500'} hoverBgBtn={'hover:bg-blue-600'} textBtn={'بازگشت'} colorText={'text-white'} />
-        <h5 className='whitespace-nowrap'>جزئیات سفارش : <b className='text-sm md:text-base'>{orderData.order_id}</b></h5>
+        <h5 className='whitespace-normal min-w-0'>جزئیات سفارش : <b className='text-sm md:text-base'>{orderData.order_id}</b></h5>
       </div>
       <div className='p-5 border border-colorBorder rounded-md grid grid-cols-1 md:grid-cols-2 gap-6 place-items-center bg-bgBox'>
         <div className="col-span-1">

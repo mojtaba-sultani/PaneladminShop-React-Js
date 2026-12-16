@@ -10,7 +10,7 @@ export default function ModalValidation({ isOpen, type, content, onClose }) {
     }
     return (
         <div className='fixed w-dvw h-dvh bg-black bg-opacity-50 z-20 inset-0'>
-            <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  w-full max-w-[700px] h-full max-h-[500px] bg-white rounded-md p-3 flex flex-col'>
+            <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2  w-full max-w-[700px] h-full max-h-[500px] bg-bgBox rounded-md p-3 flex flex-col'>
                 <button
                     onClick={onClose}
                 >

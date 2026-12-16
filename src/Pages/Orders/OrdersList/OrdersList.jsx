@@ -5,6 +5,7 @@ import AppTable from '../../../Components/Table/AppTable.jsx';
 import AppButton from '../../../Components/AppButton/AppButton.jsx'
 import EmptyState from '../../../Components/EmptyState/EmptyState.jsx';
 export default function OrdersList() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const [inputVal, setInputVal] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(false);
@@ -18,9 +19,9 @@ export default function OrdersList() {
     useEffect(() => {
         const fetchOrders = async () => {
             try {
-                const response = await fetch('http://localhost:3000/orders');
+                const response = await fetch(`${apiurl}/orders`);
                 if (!response.ok) {
-                    throw new Error(`خطا در بارگذاری اطلاعات ${response.status} ${response.statusText}`);
+                    throw new Error(`خطا در دریافت سفارشات ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json();
                 setOrdersData(data);
@@ -35,7 +36,7 @@ export default function OrdersList() {
     const removeHandler = async (orderID) => {
         setLoading(true);
         try {
-            const response = await fetch(`http://localhost:3000/orders/${orderID}`, {
+            const response = await fetch(`${apiurl}/orders/${orderID}`, {
                 method: 'DELETE',
                 headers: {
                     'Content-Type': 'application/json',
@@ -81,7 +82,7 @@ export default function OrdersList() {
         <div className='w-full relative h-full p-3'>
             <div className='flex mb-5 justify-between items-center flex-col md:flex-row'>
                 <h1 className='text-xl font-bold mb-3 md:mb-0 text-colorText'>لیست سفارشات</h1>
-                <div className='flex gap-3 items-center'>
+                <div className='flex flex-wrap gap-3 items-center'>
                     <input type="text" placeholder='جستجو ...' className='text-colorText border-2 focus:outline-2 outline-primary border-colorBorder bg-bgBox p-2 my-2 rounded-md text-sm' value={inputVal} onChange={(e) => setInputVal(e.target.value)} />
                     <RouteButton to={'/orders/new'} bgBtn={'bg-green-500'} hoverBgBtn={'bg-green-600'} textBtn={'افزودن سفارش جدید'} colorText={'text-white'} />
                 </div>

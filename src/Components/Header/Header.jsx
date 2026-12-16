@@ -9,13 +9,13 @@ import { ThemeContext } from '../../Contexts/ThemeContext'
 export default function Header() {
     const { theme, toogleTheme, sidebarHandler } = useContext(ThemeContext);
     return (
-        <nav className={`flex md:flex-row whitespace-nowrap text-white bg-blue-500 md:p-2 md:gap-16 w-full flex-col`}>
+        <nav className={`flex md:flex-row whitespace-nowrap text-white bg-blue-500 md:p-2 md:gap-16 w-full shrink-0 sticky top-0 z-40 flex-col`}>
             <div className=' h-12 text-center flex items-center justify-center'>
                 <h1 className='md:text-xl font-semibold'> کنترل پنل مدیریت</h1>
             </div>
             <aside className='h-12 w-full flex justify-between'>
-                <button className='mr-4'>
-                    <BiMenu size={22} onClick={sidebarHandler} />
+                <button className='mr-4' onClick={sidebarHandler} aria-label='باز و بسته کردن منو'>
+                    <BiMenu size={22} />
                 </button>
                 <div className='flex items-center'>
                     <button onClick={toogleTheme}>

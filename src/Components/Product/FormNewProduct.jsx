@@ -9,6 +9,7 @@ import AppButton from '../AppButton/AppButton';
 import ModalValidation from '../ModalValidation/ModalValidation';
 import Toast from '../Toast/Toast';
 export default function AddProduct() {
+    const apiurl = import.meta.env.VITE_API_URL;
     const [errorLoadData, setErrorLoadData] = useState(null);
     const [errorSubmitdata, setErorSubmitData] = useState(null);
     const [showToast, setShowToast] = useState(false);
@@ -57,12 +58,13 @@ export default function AddProduct() {
 
             try {
                 setTextBtnSubmit('درحال ثبت ...')
-                const response = await fetch('http://localhost:3000/allProducts', {
+                const response = await fetch(`${apiurl}/allProducts`, {
                     method: 'POST',
+                    headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(informationProduct)
                 });
                 if (!response.ok) {
-                    throw new Error('Network response was not ok ' + response.status);
+                    throw new Error(`خطا در ثبت محصول ${response.status} ${response.statusText}`);
                 }
                 const data = await response.json()
                 setBtnSubmited(false)
