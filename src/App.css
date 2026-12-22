@@ -35,6 +35,8 @@ input[type=number] {
   --colorText:#000;
   --bgBox:#f3f4f6;
   --colorBorder:#e5e7eb;
+  --colorPrimary:#3b82f6;
+  --colorPrimaryHover:#2563eb;
 }
 .dark{
   --bgBody:#111827;

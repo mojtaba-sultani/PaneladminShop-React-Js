@@ -8,8 +8,8 @@ export default {
   theme: {
     extend: {
       colors:{
-        primary:'#3C8DBC',
-        "primary-hover":'#367fa9',
+        primary:'var(--colorPrimary)',
+        "primary-hover":'var(--colorPrimaryHover)',
         colorText:'var(--colorText)',
         bgBody:'var(--bgBody)',
         bgBox:'var(--bgBox)',
