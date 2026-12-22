@@ -14,7 +14,8 @@ const store = {
     const result = await get(KEY, { access: "private", useCache: false });
     if (!result) return seed; // اولین بار: دیتای اولیه از db.json
     const text = await new Response(result.stream).text();
-    return JSON.parse(text);
+    // مجموعه‌های جدیدی که در db.json اضافه شده‌اند ولی هنوز در Blob نیستند هم از seed خوانده شوند
+    return { ...seed, ...JSON.parse(text) };
   },
 
   async write(data) {
