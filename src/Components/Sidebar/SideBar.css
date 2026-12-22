@@ -11,6 +11,10 @@
     transform: translateY(-50%);
     filter: invert(1);
 }
+/* هنگام نمایش لودینگ جستجو، آیکون ذره‌بین مخفی شود */
+.input-icon-loading::before{
+    display: none;
+}
 /* مخفی کردن اسکرول‌بار */
 .hide-scrollbar {
   scrollbar-width: none; /* Firefox */
