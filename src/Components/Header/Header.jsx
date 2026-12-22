@@ -1,13 +1,16 @@
-import React, { useContext, useState } from 'react'
+import React, { useContext } from 'react'
 import { BiMenu } from 'react-icons/bi'
 import { GrNotification } from 'react-icons/gr'
 import { MdEmail } from 'react-icons/md'
 import { Link } from 'react-router'
 import { FiSun, FiMoon } from "react-icons/fi";
 import { ThemeContext } from '../../Contexts/ThemeContext'
+import { ProfileContext } from '../../Contexts/ProfileContext'
+import PersonRounded from '@mui/icons-material/PersonRounded'
 
 export default function Header() {
     const { theme, toogleTheme, sidebarHandler } = useContext(ThemeContext);
+    const { profile } = useContext(ProfileContext);
     return (
         <nav className={`flex md:flex-row whitespace-nowrap text-white bg-blue-500 md:p-2 md:gap-16 w-full shrink-0 sticky top-0 z-40 flex-col`}>
             <div className=' h-12 text-center flex items-center justify-center'>
@@ -34,9 +37,15 @@ export default function Header() {
                         <span className='absolute top-1 left-2 bg-yellow-400 p-0.5 text-xs rounded-sm z-10'>2</span>
                         <GrNotification size={18} className='relative top-1' />
                     </Link>
-                    <Link className="flex gap-2 items-center p-3 h-full ">
-                        <img src="/images/Profile.jpg" alt="" className='w-8 h-8 rounded-full object-cover' />
-                        <h5 className='hidden md:block text-sm'>لئوناردو دیکاپریو</h5>
+                    <Link to='/profile' title='مشاهده پروفایل' className="flex gap-2 items-center p-3 h-full ">
+                        {profile.avatar ? (
+                            <img src={profile.avatar} alt={profile.fullName || 'تصویر پروفایل'} className='w-8 h-8 rounded-full object-cover' />
+                        ) : (
+                            <span className='w-8 h-8 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0'>
+                                <PersonRounded sx={{ fontSize: 18 }} />
+                            </span>
+                        )}
+                        <h5 className='hidden md:block text-sm max-w-[160px] truncate'>{profile.fullName || 'کاربر'}</h5>
                     </Link>
                 </div>
             </aside>
